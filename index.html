@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>منصة محفظة - نموذج</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body dir="rtl">
+  <div class="app">
+    <!-- Header / User card -->
+    <header class="user-card">
+      <div class="top-row">
+        <div class="avatar" aria-hidden="true">
+          <span>S</span>
+          <div class="vip">VIP 3</div>
+        </div>
+        <div class="user-info">
+          <div class="username">Shemaa2001</div>
+          <div class="invite">كود الدعوة: <strong>115749</strong></div>
+        </div>
+        <div class="actions">
+          <button class="icon-btn" id="btn-service" title="خدمة العملاء">💬</button>
+        </div>
+      </div>
+
+      <div class="balance-row">
+        <div class="balance-label">رصيدي (USDT)</div>
+        <div class="balance-value" id="balance">6894.4829</div>
+      </div>
+
+      <div class="primary-actions">
+        <button class="primary" id="depositBtn">إيداع</button>
+        <button class="primary outline" id="withdrawBtn">سحب</button>
+      </div>
+    </header>
+
+    <!-- Quick menu -->
+    <nav class="quick-menu">
+      <button class="qbtn" data-target="teams">👥<span>الفرق</span></button>
+      <button class="qbtn" data-target="record">📝<span>السجلات</span></button>
+      <button class="qbtn" data-target="wallet">📈<span>إدارة المحفظة</span></button>
+      <button class="qbtn" data-target="invite">✉️<span>دعوة</span></button>
+    </nav>
+
+    <!-- Main content area with pages -->
+    <main class="content">
+      <!-- Home / Mine page -->
+      <section id="page-home" class="page active">
+        <div class="card menu-list">
+          <a class="menu-item" href="#" data-open="profile">
+            <div>الملف الشخصي</div><div class="arrow">›</div>
+          </a>
+          <a class="menu-item" href="#" data-open="deposit-records">
+            <div>سجلات الإيداع</div><div class="arrow">›</div>
+          </a>
+          <a class="menu-item" href="#" data-open="withdraw-records">
+            <div>سجلات السحب</div><div class="arrow">›</div>
+          </a>
+          <a class="menu-item" href="#" data-open="settings">
+            <div>الإعدادات</div><div class="arrow">›</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Records page -->
+      <section id="page-records" class="page">
+        <h3>سجلات المعاملات</h3>
+        <ul class="list" id="recordsList">
+          <!-- JS populates -->
+        </ul>
+      </section>
+
+      <!-- Wallet management (tasks) -->
+      <section id="page-wallet" class="page">
+        <h3>مهام / إدارة المحفظة</h3>
+        <div class="card tasks">
+          <div class="task">
+            <div class="task-title">مهمة يومية: تسجيل دخول</div>
+            <div class="task-action"><button class="sm" data-action="complete">أكمل</button></div>
+          </div>
+          <div class="task">
+            <div class="task-title">مهمة: دعوة صديق</div>
+            <div class="task-action"><button class="sm" data-action="invite">ادعُ</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Simple pages opened from menu -->
+      <section id="page-profile" class="page">
+        <h3>الملف الشخصي</h3>
+        <div class="card">
+          <p><strong>الاسم:</strong> Shemaa2001</p>
+          <p><strong>البريد الالكتروني (ادمن):</strong> admin@example.com</p>
+          <p><strong>حالة الحساب:</strong> مفعل</p>
+        </div>
+      </section>
+
+      <section id="page-deposit-records" class="page">
+        <h3>سجلات الإيداع</h3>
+        <ul class="list" id="depositList"></ul>
+      </section>
+
+      <section id="page-withdraw-records" class="page">
+        <h3>سجلات السحب</h3>
+        <ul class="list" id="withdrawList"></ul>
+      </section>
+
+      <section id="page-settings" class="page">
+        <h3>الإعدادات</h3>
+        <div class="card">
+          <label>لغة:
+            <select id="langSelect">
+              <option value="ar">العربية</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modals -->
+    <div class="modal" id="modal-deposit" aria-hidden="true">
+      <div class="modal-content">
+        <h4>إيداع</h4>
+        <label>المبلغ (USDT)
+          <input type="number" id="depositAmount" min="0" step="0.0001" value="100" />
+        </label>
+        <label>ملاحظة
+          <input type="text" id="depositNote" placeholder="مثال: تحويل بنكي" />
+        </label>
+        <div class="modal-actions">
+          <button class="primary" id="confirmDeposit">تأكيد الإيداع</button>
+          <button class="outline" data-close>إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="modal-withdraw" aria-hidden="true">
+      <div class="modal-content">
+        <h4>سحب</h4>
+        <label>المبلغ (USDT)
+          <input type="number" id="withdrawAmount" min="0" step="0.0001" value="50" />
+        </label>
+        <label>العنوان / المحفظة
+          <input type="text" id="withdrawAddress" placeholder="مثال: محفظة TRC20" />
+        </label>
+        <div class="modal-actions">
+          <button class="primary" id="confirmWithdraw">تأكيد السحب</button>
+          <button class="outline" data-close>إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn" data-page="page-home">🏠<span>الرئيسية</span></button>
+      <button class="nav-btn" data-page="page-wallet">🎧<span>الخدمة</span></button>
+      <button class="nav-btn" data-page="page-profile">👜<span>القائمة</span></button>
+      <button class="nav-btn" data-page="page-records">📅<span>السجلات</span></button>
+      <button class="nav-btn active" data-page="page-home">👤<span>حسابي</span></button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

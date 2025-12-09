@@ -1,0 +1,121 @@
+:root{
+  --bg:#f7f7f8;
+  --card:#ffffff;
+  --accent:#9b5cf6;
+  --muted:#8b8b95;
+  --primary-btn:#2b6ef6;
+  --radius:12px;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+/* Basic reset */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:#222;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* App container */
+.app{
+  max-width:420px;
+  margin:0 auto;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  padding-bottom:72px; /* space for bottom nav */
+}
+
+/* User card */
+.user-card{
+  background:linear-gradient(90deg,#7b4bf3,#f15b8a);
+  color:#fff;
+  padding:18px;
+  border-radius:0 0 18px 18px;
+}
+.top-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.avatar{
+  width:64px;height:64px;border-radius:50%;
+  background:linear-gradient(45deg,#ffd66b,#ff6b6b,#6bffdd);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;color:#333;
+  position:relative;
+  box-shadow:0 4px 12px rgba(0,0,0,0.12);
+}
+.avatar span{font-size:18px}
+.vip{
+  position:absolute;bottom:-8px;left:-8px;background:#ffc857;color:#333;
+  padding:3px 6px;border-radius:8px;font-size:11px;font-weight:700;
+}
+.user-info{flex:1;margin-right:12px}
+.username{font-size:18px;font-weight:700}
+.invite{font-size:12px;opacity:0.95}
+
+.actions .icon-btn{
+  background:transparent;border:0;color:#fff;font-size:20px;
+}
+
+/* balance */
+.balance-row{margin-top:12px}
+.balance-label{font-size:12px;opacity:0.95}
+.balance-value{font-size:26px;font-weight:800;margin-top:6px;letter-spacing:1px}
+
+/* primary actions */
+.primary-actions{display:flex;gap:10px;margin-top:12px}
+.primary{flex:1;padding:10px;border-radius:10px;border:0;font-weight:700;cursor:pointer;background:#fff;color:#333}
+.primary.outline{background:transparent;border:1px solid rgba(255,255,255,0.4);color:#fff}
+
+/* quick menu */
+.quick-menu{display:flex;gap:6px;padding:12px;justify-content:space-between;background:transparent}
+.qbtn{flex:1;background:var(--card);border-radius:10px;padding:12px;border:0;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+.qbtn span{font-size:12px;color:var(--muted)}
+
+/* content pages */
+.content{padding:14px;flex:1}
+.page{display:none}
+.page.active{display:block}
+.card{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 6px 18px rgba(20,20,40,0.04);margin-bottom:12px}
+
+/* menu list */
+.menu-list .menu-item{display:flex;justify-content:space-between;align-items:center;padding:14px;border-bottom:1px solid #f0f0f5;color:#333;text-decoration:none}
+.menu-list .menu-item:last-child{border-bottom:0}
+.menu-item .arrow{color:#c2c2cc}
+
+/* lists */
+.list{list-style:none;padding:0;margin:0}
+.list li{padding:12px;border-bottom:1px solid #f0f0f5}
+
+/* tasks */
+.tasks .task{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px dashed #f0f0f5}
+.sm{padding:8px 10px;border-radius:8px;border:0;background:var(--primary-btn);color:#fff;cursor:pointer}
+
+/* modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.45);z-index:20}
+.modal[aria-hidden="false"]{display:flex}
+.modal-content{width:92%;max-width:420px;background:#fff;padding:16px;border-radius:12px}
+.modal-content h4{margin:0 0 8px}
+.modal-content label{display:block;margin:6px 0;font-size:13px}
+.modal-content input, .modal-content select{width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid #e6e6ee}
+
+/* modal actions */
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.modal .primary{background:var(--primary-btn);color:#fff}
+.modal .outline{background:transparent;border:1px solid #ddd;padding:8px 10px;border-radius:8px}
+
+/* bottom nav */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;height:60px;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;align-items:center;z-index:30}
+.nav-btn{background:transparent;border:0;display:flex;flex-direction:column;align-items:center;font-size:12px;color:#6b6b74}
+.nav-btn.active{color:var(--primary-btn);font-weight:700}
+
+/* responsiveness */
+@media(min-width:900px){
+  .app{max-width:900px}
+  .bottom-nav{position:static}
+}
